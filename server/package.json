@@ -1,4 +1,9 @@
 {
+  "name": "weather-server",
+  "version": "1.0.0",
+  "engines": {
+    "node": "18.x"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js"

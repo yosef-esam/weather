@@ -33,6 +33,12 @@ app.use((err, req, res, next) => {
 
 app.use((req, res) => res.status(404).send("Not found"));
 
-app.listen(PORT, () =>
-  console.log(`Server running on http://localhost:${PORT}`)
-);
+// Only start the server when running locally (not on Vercel)
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () =>
+    console.log(`Server running on http://localhost:${PORT}`)
+  );
+}
+
+// Export the app for Vercel serverless functions
+module.exports = app;
